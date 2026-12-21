@@ -19,11 +19,6 @@ body {
     max-width: 976px;
 }
 
-
-/* ========================================
-   2. HEADER
-======================================== */
-
 header {
     height: 70px;
     background: #fff;
@@ -92,11 +87,6 @@ header nav a:hover {
     font-size: 11px;
 }
 
-
-/* ========================================
-   3. HERO
-======================================== */
-
 #hero {
     height: 335px;
     display: flex;
@@ -134,11 +124,6 @@ header nav a:hover {
     background: #003da8;
     color: white;
 }
-
-
-/* ========================================
-   4. PRODUCTS
-======================================== */
 
 #catalog {
     padding: 22px 0 25px;
@@ -220,11 +205,6 @@ header nav a:hover {
     background: #003da8;
 }
 
-
-/* ========================================
-   5. MAIN LAYOUT
-======================================== */
-
 main {
     display: grid;
     grid-template-columns: 1.55fr 1fr;
@@ -242,11 +222,6 @@ main {
 #checkout {
     min-width: 0;
 }
-
-
-/* ========================================
-   6. SHOPPING CART
-======================================== */
 
 #cart .container {
     width: 100%;
@@ -290,12 +265,6 @@ main {
     height: 35px;
     object-fit: contain;
 }
-
-
-/* ========================================
-   7. QUANTITY CONTROL
-   Một khung viền duy nhất bao quanh - 1 +
-======================================== */
 
 #cartItems .quantity-control {
     display: inline-flex;
@@ -344,22 +313,12 @@ main {
     background: #edf4ff;
 }
 
-
-/* ========================================
-   8. DELETE PRODUCT
-======================================== */
-
 #cartItems button {
     border: none;
     background: transparent;
     color: #dc2626;
     cursor: pointer;
 }
-
-
-/* ========================================
-   9. CART FOOTER
-======================================== */
 
 .cart-footer {
     display: flex;
@@ -399,11 +358,6 @@ main {
     color: #0057df;
     font-weight: 700;
 }
-
-
-/* ========================================
-   10. CHECKOUT
-======================================== */
 
 #checkout .checkout-container {
     height: 100%;
@@ -462,11 +416,6 @@ main {
     background: #003da8;
 }
 
-
-/* ========================================
-   11. FOOTER
-======================================== */
-
 footer {
     background: #0c2545;
     color: white;
@@ -518,11 +467,6 @@ footer {
     margin: 0;
 }
 
-
-/* ========================================
-   12. RESPONSIVE TABLET
-======================================== */
-
 @media (max-width: 768px) {
     header {
         height: auto;
@@ -567,11 +511,6 @@ footer {
         margin: 0 20px;
     }
 }
-
-
-/* ========================================
-   13. RESPONSIVE MOBILE
-======================================== */
 
 @media (max-width: 576px) {
     header .container {
