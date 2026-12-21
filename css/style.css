@@ -1,29 +1,33 @@
-/* Bài thi CSE122: viết CSS tại đây. */
-
-/* Bài thi CSE122: TechStore */
-
-/* 1. RESET CSS */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    color: #172337;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172438;
+    background: #fff;
+    line-height: 1.5;
 }
 
 .container {
-    max-width: 970px;
-    width: 100%;
-    margin: auto;
+    max-width: 976px;
 }
 
-/* 2. HEADER */
+
+/* ========================================
+   2. HEADER
+======================================== */
+
 header {
     height: 70px;
-    background: white;
+    background: #fff;
+    border-bottom: 1px solid #e5eaf1;
 }
 
 header .container {
@@ -34,312 +38,588 @@ header .container {
 }
 
 header h1 {
-    font-size: 24px;
-    color: #0756df;
     margin: 0;
+}
+
+header h1 img {
+    width: 160px;
+    height: auto;
+    object-fit: contain;
 }
 
 header nav {
     display: flex;
+    align-items: center;
     gap: 30px;
 }
 
 header nav a {
-    color: #172337;
+    color: #172438;
     text-decoration: none;
-    font-weight: bold;
     font-size: 14px;
+    font-weight: 600;
+    padding: 23px 0;
 }
 
+header nav a:first-child,
 header nav a:hover {
-    color: #0756df;
+    color: #0757dc;
+    border-bottom: 3px solid #0757dc;
 }
 
 .cart-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 11px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
     text-decoration: none;
-    color: #0756df;
-    font-weight: bold;
+    color: #10294d;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-.cart-button span {
-    background: #0756df;
+#cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: #0757dc;
     color: white;
-    padding: 3px 7px;
     border-radius: 50%;
+    font-size: 11px;
 }
 
-/* 3. HERO */
+
+/* ========================================
+   3. HERO
+======================================== */
+
 #hero {
     height: 335px;
     display: flex;
     align-items: center;
     color: white;
-    background: url("../banner.jpg") center/cover no-repeat;
+    background: linear-gradient( 90deg, rgba(0, 13, 48, 0.65), rgba(0, 30, 100, 0.08)), url("../assets/images/banner.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 #hero h1 {
     font-size: 36px;
-    margin-bottom: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
 }
 
 #hero p {
     font-size: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .primary-button {
     display: inline-block;
-    background: #0756df;
+    padding: 10px 16px;
+    background: #0757dc;
     color: white;
-    padding: 12px 16px;
-    border: none;
     border-radius: 7px;
     text-decoration: none;
-    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-/* 4. PRODUCTS */
+.primary-button:hover {
+    background: #003da8;
+    color: white;
+}
+
+
+/* ========================================
+   4. PRODUCTS
+======================================== */
+
 #catalog {
-    padding: 25px 0;
+    padding: 22px 0 25px;
+    background: white;
 }
 
 .section-title {
     text-align: center;
     font-size: 23px;
+    font-weight: 700;
     margin-bottom: 30px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 3px;
+    background: #0757dc;
+    margin: 7px auto 0;
+    border-radius: 5px;
 }
 
 .product-card {
     height: 100%;
-    padding: 15px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    box-shadow: 0 2px 4px #ddd;
+    padding: 10px 16px 15px;
     background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
 }
 
 .product-card img {
+    display: block;
     width: 100%;
-    height: 160px;
+    height: 165px;
     object-fit: contain;
+    margin-bottom: 7px;
 }
 
 .product-card h3 {
     font-size: 16px;
-    margin: 10px 0;
+    font-weight: 700;
+    margin-bottom: 3px;
 }
 
 .product-card p {
-    color: #64748b;
     font-size: 12px;
+    color: #65758b;
+    margin-bottom: 8px;
 }
 
 .price {
-    color: #0756df;
-    font-size: 16px;
-    font-weight: bold;
-    margin: 12px 0;
+    color: #0057df;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
 }
 
 .add-cart-btn {
     width: 100%;
-    background: #0756df;
-    color: white;
-    padding: 12px;
+    padding: 10px;
     border: none;
     border-radius: 7px;
+    background: #0757dc;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
 }
 
 .add-cart-btn:hover {
-    background: #0645b5;
+    background: #003da8;
 }
 
-/* 5. CART AND CHECKOUT */
 
-/* Hai section nằm cạnh nhau */
+/* ========================================
+   5. MAIN LAYOUT
+======================================== */
+
+main {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    column-gap: 18px;
+    padding: 25px max(calc((100% - 976px) / 2), 20px);
+    background: #edf4ff;
+}
+
+#hero,
+#catalog {
+    grid-column: 1 / -1;
+}
+
 #cart,
 #checkout {
-    background: #edf4ff;
-    padding: 25px 0;
+    min-width: 0;
 }
 
-/* Giỏ hàng */
+
+/* ========================================
+   6. SHOPPING CART
+======================================== */
+
 #cart .container {
-    background: white;
-    padding: 18px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
+    width: 100%;
+    max-width: none;
     height: 100%;
+    padding: 15px 17px;
+    background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
 }
 
 #cart h3 {
     font-size: 18px;
-    margin-bottom: 15px;
+    font-weight: 700;
+    color: #10294d;
+    margin-bottom: 13px;
 }
 
-#cart table {
+#cart .table {
     width: 100%;
     font-size: 12px;
     vertical-align: middle;
+    margin-bottom: 15px;
 }
 
-#cart thead th {
-    background: #eef1f5;
+#cart .table thead th {
+    padding: 10px 7px;
+    background: #eff2f5;
+    border: none;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-#cart tbody td {
-    padding: 10px 5px;
+#cart .table tbody td {
+    padding: 11px 7px;
+    border-bottom: 1px solid #edf0f4;
 }
 
-#cartItems button {
+#cartItems img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+
+/* ========================================
+   7. QUANTITY CONTROL
+   Một khung viền duy nhất bao quanh - 1 +
+======================================== */
+
+#cartItems .quantity-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 29px;
+    padding: 0 3px;
+    border: 1px solid #d5deea;
+    border-radius: 5px;
+    background: #fff;
+    overflow: hidden;
+    white-space: nowrap;
+    gap: 0;
+}
+
+#cartItems .quantity-control button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 25px;
+    padding: 0;
+    margin: 0;
+    border: none !important;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: #172438;
+    font-size: 13px;
     cursor: pointer;
 }
 
-#totalPrice {
-    color: #0756df;
-    font-weight: bold;
+#cartItems .quantity-control span {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0;
+    margin: 0;
+    border: none !important;
+    background: transparent;
+    color: #172438;
+    font-size: 12px;
+    text-align: center;
 }
 
-#cart h4 {
-    font-size: 16px;
-    margin-top: 15px;
+#cartItems .quantity-control button:hover {
+    background: #edf4ff;
+}
+
+
+/* ========================================
+   8. DELETE PRODUCT
+======================================== */
+
+#cartItems button {
+    border: none;
+    background: transparent;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   9. CART FOOTER
+======================================== */
+
+.cart-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 12px;
 }
 
 #clearCart {
+    display: inline-block;
+    padding: 3px 7px;
+    margin: 0;
+    border: 1px solid #8b98a8;
+    border-radius: 3px;
     background: white;
-    color: #64748b;
-    border: 1px solid #ddd;
-    padding: 6px 10px;
-    border-radius: 5px;
+    color: #788494;
+    font-size: 12px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
-/* Thông tin đặt hàng */
-.checkout-container {
-    max-width: 970px;
-    margin: auto;
-    background: white;
-    padding: 18px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
+#clearCart:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: white;
+}
+
+.cart-footer h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#totalPrice {
+    color: #0057df;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   10. CHECKOUT
+======================================== */
+
+#checkout .checkout-container {
     height: 100%;
+    padding: 15px 17px;
+    background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
 }
 
 .checkout-container h2 {
     font-size: 18px;
+    font-weight: 700;
+    color: #10294d;
     margin-bottom: 15px;
 }
 
 .form-group {
-    margin-bottom: 12px;
+    margin-bottom: 11px;
 }
 
 .form-group label {
     display: block;
-    font-weight: bold;
-    font-size: 13px;
-    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
 }
 
 .form-group input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ddd;
+    height: 36px;
+    padding: 8px 10px;
+    border: 1px solid #d5deea;
     border-radius: 6px;
+    outline: none;
     font-size: 13px;
 }
 
 .form-group input:focus {
-    outline: none;
-    border-color: #0756df;
+    border-color: #0757dc;
+    box-shadow: 0 0 0 2px rgba(7, 87, 220, 0.1);
 }
 
-#checkoutForm button {
+#checkoutForm button[type="submit"] {
     width: 100%;
-    padding: 12px;
-    background: #0756df;
-    color: white;
+    height: 39px;
     border: none;
     border-radius: 7px;
-    font-weight: bold;
+    background: #0757dc;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
 }
 
-/* 6. FOOTER */
+#checkoutForm button[type="submit"]:hover {
+    background: #003da8;
+}
+
+
+/* ========================================
+   11. FOOTER
+======================================== */
+
 footer {
-    background: #0b2547;
+    background: #0c2545;
     color: white;
-    padding: 20px 0;
+    padding: 18px 0 10px;
 }
 
 .footer-container {
-    max-width: 970px;
+    max-width: 976px;
     margin: auto;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr 0.8fr;
+    gap: 30px;
+    padding-bottom: 12px;
 }
 
 .footer-column h3 {
     font-size: 14px;
-    margin-bottom: 10px;
+    font-weight: 700;
+    margin-bottom: 6px;
 }
 
-.footer-column p,
+.footer-column p {
+    font-size: 11px;
+    color: #d2dceb;
+    margin-bottom: 0;
+}
+
 .footer-column a {
-    color: #ddd;
-    font-size: 12px;
+    color: #d2dceb;
     text-decoration: none;
 }
 
-.footer-bottom {
-    text-align: center;
-    border-top: 1px solid #44546a;
-    margin: 15px auto 0;
-    padding-top: 12px;
+.footer-column a:hover {
+    color: white;
+    text-decoration: underline;
 }
 
-/* 7. RESPONSIVE */
-@media (max-width: 768px) {
+.footer-bottom {
+    max-width: 976px;
+    margin: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+}
 
+.footer-bottom p {
+    font-size: 11px;
+    color: #d2dceb;
+    margin: 0;
+}
+
+
+/* ========================================
+   12. RESPONSIVE TABLET
+======================================== */
+
+@media (max-width: 768px) {
     header {
         height: auto;
-        padding: 15px 0;
+        padding: 12px 0;
     }
-
     header .container {
-        flex-direction: column;
-        gap: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
     }
-
+    header h1 img {
+        width: 130px;
+    }
     header nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
         gap: 15px;
     }
-
+    header nav a {
+        padding: 5px 0;
+    }
+    #hero {
+        height: 280px;
+    }
     #hero h1 {
-        font-size: 26px;
+        font-size: 29px;
     }
-
-    .product-card {
-        margin-bottom: 15px;
+    main {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 15px;
     }
-
-    #cart,
-    #checkout {
-        padding: 15px;
+    #hero,
+    #catalog {
+        grid-column: 1;
     }
+    .footer-container {
+        padding: 0 20px 15px;
+        grid-template-columns: 1fr 1fr;
+    }
+    .footer-bottom {
+        margin: 0 20px;
+    }
+}
 
-    #cart .container {
+
+/* ========================================
+   13. RESPONSIVE MOBILE
+======================================== */
+
+@media (max-width: 576px) {
+    header .container {
+        justify-content: center;
+    }
+    header nav {
+        gap: 20px;
+    }
+    header nav a {
+        font-size: 12px;
+    }
+    #hero {
+        height: 240px;
+        text-align: center;
+    }
+    #hero h1 {
+        font-size: 25px;
+    }
+    #hero p {
+        font-size: 13px;
+    }
+    .section-title {
+        font-size: 21px;
+    }
+    .product-card img {
+        height: 180px;
+    }
+    main {
+        padding: 15px 10px;
+    }
+    #cart .container,
+    #checkout .checkout-container {
+        padding: 12px;
+    }
+    #cart {
         overflow-x: auto;
     }
-
-    #cart table {
-        min-width: 500px;
+    #cart .table {
+        min-width: 490px;
     }
-
+    .cart-footer h4 {
+        font-size: 14px;
+    }
     .footer-container {
-        flex-direction: column;
+        grid-template-columns: 1fr;
         gap: 15px;
-        padding: 15px;
+    }
+    .footer-column {
+        text-align: center;
     }
 }
